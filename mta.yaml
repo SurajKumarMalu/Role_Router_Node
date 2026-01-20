@@ -1,0 +1,39 @@
+_schema-version: 3.3.0
+ID: Router_Node
+version: 1.0.0
+description: "A simple CAP project."
+parameters:
+  enable-parallel-deployments: true
+build-parameters:
+  before-all:
+    - builder: custom
+      commands:
+        - npm ci
+        - npx cds build --production
+modules:
+  - name: Router_Node-srv
+    type: nodejs
+    path: gen/srv
+    parameters:
+      instances: 1
+      parameters:
+      disk-quota: 256M
+      memory: 256M
+      buildpack: nodejs_buildpack
+      env:
+        REDIRECT_ADMIN_URL: https://incbtpcoe.workzone.cfapps.us10.hana.ondemand.com/site#workzone-home&/home
+        REDIRECT_USER_URL: https://incture-cherrywork-dev-cw-cpwz-dev-com-incture-custompord3a6b0a.cfapps.eu10-004.hana.ondemand.com/
+    build-parameters:
+      builder: npm-ci
+    provides:
+      - name: srv-api 
+        properties:
+          srv-url: ${default-url}
+    requires:
+      - name: approuterBasic-xsuaa
+
+  
+
+resources:
+  - name: approuterBasic-xsuaa
+    type: org.cloudfoundry.existing-service
