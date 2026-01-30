@@ -4,9 +4,10 @@
   "description": "A simple CAP project.",
   "dependencies": {
     "@sap/cds": "^9",
-    "@sap/xssec": "^4",
+    "@sap/xssec": "^4.12.2",
     "cors": "^2.8.5",
-    "express": "^4"
+    "express": "^4",
+    "properties-reader": "^2.3.0"
   },
   "devDependencies": {
     "@cap-js/sqlite": "^2",
