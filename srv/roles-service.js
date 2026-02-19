@@ -4,9 +4,7 @@ module.exports = cds.service.impl(function () {
 
   const { RoleRoute } = this.entities
 
-  /**
-   * Before CREATE
-   */
+  
   this.before('CREATE', RoleRoute, req => {
     const { roleSuffix, redirectUrl } = req.data
 
@@ -23,18 +21,14 @@ module.exports = cds.service.impl(function () {
     }
   })
 
-  /**
-   * Before UPDATE / PATCH
-   */
+  
   this.before(['UPDATE'], RoleRoute, req => {
     if (req.data.redirectUrl && !req.data.redirectUrl.startsWith('http')) {
       req.reject(400, 'redirectUrl must be a valid URL')
     }
   })
 
-  /**
-   * Prevent duplicate roleSuffix
-   */
+  
   this.before('CREATE', RoleRoute, async req => {
     const existing = await SELECT.one
       .from(RoleRoute)
